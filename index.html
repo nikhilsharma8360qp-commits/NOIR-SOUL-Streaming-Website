@@ -87,8 +87,7 @@ const bg=d=>`background:linear-gradient(150deg,${d.c1},#050505 90%),radial-gradi
 const pbg=d=>`background:radial-gradient(circle at 75% 15%,${d.c2}66,transparent 55%),linear-gradient(160deg,${d.c1},#050505)`;
 function go(h){location.hash=h;closeAll()}function closeAll(){['np','pm'].forEach(i=>$('#'+i).classList.remove('open'));$('#more').classList.remove('open');$('#srch').classList.remove('open')}
 function tog(i){const o=$('#'+i).classList.contains('open');closeAll();if(!o)$('#'+i).classList.add('open')}
-function toggleList(id){const i=list.indexOf(id);i<0?(list.push(id),toast('Added to My List')):(list.splice(i,1),toast('Removed from My List'));S.set('list',list);route()}
-function toggleLike(id){const i=likes.indexOf(id);i<0?likes.push(id):likes.splice(i,1);S.set('likes',likes);route()}
+function toggleList(id){const i=list.indexOf(id);i<0?(list.push(id),toast('Added to My List')):(list.splice(i,1),toast('Removed from My List'));S.set('list',list);kes.indexOf(id);i<0?likes.push(id):likes.splice(i,1);S.set('likes',likes);route()}
 function card(d){return `<div class="card"><div class="poster" style="${pbg(d)}" onclick="go('title-${d.id}')"><span>${d.t}</span></div><div class="ci"><b>${d.t}</b>${d.y} · ${d.g} · ★${d.r}<div class="ca"><button onclick="go('watch-${d.id}')">▶ Watch</button><button onclick="toggleList(${d.id})">${list.includes(d.id)?'✓ Listed':'+ List'}</button></div></div></div>`}
 const row=(t,a)=>a.length?`<h2>${t}</h2><div class="row">${a.map(card).join('')}</div>`:'';
 const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<div class="warn">Nothing here yet — start watching or saving titles and they’ll show up.</div>`;
@@ -114,3 +113,4 @@ recent=[q,...recent.filter(x=>x!=q)].slice(0,6);S.set('recent',recent);
 out.innerHTML=r.length?`<h2>${r.length} result${r.length>1?'s':''}</h2>`+grid(r):`<div class="warn" style="margin-top:20px">No matches for “${q.replace(/[<>&]/g,'')}”. Try a genre, actor or year.</div>`}
 function logout(){user=null;S.set('user',null);toast('Logged out');go('home')}
 function authForm(m){return `<div class="form"><h1 class="pt">${m=='login'?'Welcome back':'Join NOIR SOUL'}</h1><div class="warn">Demo mode: accounts are stored only in this browser. Connect Firebase or Supabase for real authentication.</div>${m=='signup'?'<input id="un" placeholder="Username">':''}<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Passw
+  
